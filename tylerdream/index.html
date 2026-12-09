@@ -546,6 +546,8 @@
     .grid-3col { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
     .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
     .grid-3ways { grid-template-columns: repeat(3,1fr); }
+    .grid-3ways > div { padding: 36px 28px !important; }
+    .grid-3ways [style*="font-size:clamp(36px"], .grid-3ways [style*="font-size:clamp(32px"] { font-size: clamp(28px,2.9vw,38px) !important; letter-spacing:-1px !important; }
     @media (max-width: 1000px) { .grid-3ways { grid-template-columns: 1fr; } }
     .grid-2col-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
     .grid-videos { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 60px; max-width: 1200px; margin-left: auto; margin-right: auto; }
