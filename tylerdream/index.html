@@ -1615,56 +1615,35 @@ p, .hero-hook, .hero-sub, .hero-tagline { font-size: 16px !important; line-heigh
 }
 </style></head>
 <body data-new-gr-c-s-check-loaded="14.1136.0" data-gr-ext-installed="">
-<!-- PATH CHOOSER OVERLAY -->
-<div id="path-chooser">
-  <div class="pc-wordmark">Dream<em>.</em></div>
-  <p class="pc-headline">Who are you here for?</p>
-  <div class="pc-cards">
-    <div class="pc-card pc-card--brand" onclick="selectPath('brand')">
-      <div class="pc-card-label">Brands</div>
-      <div class="pc-card-title">I need a creator<br>for my campaign.</div>
-      <div class="pc-card-desc">UGC, TikTok Shop, ads. Done fast. Done right.</div>
-      <span class="pc-card-arrow">Hire Tyler &rarr;</span>
-    </div>
-    <div class="pc-card pc-card--creator" onclick="selectPath('creator')">
-      <div class="pc-card-label">Creators</div>
-      <div class="pc-card-title">I want brands to<br>pay me directly.</div>
-      <div class="pc-card-desc">One media kit link. Brands reach out. You close.</div>
-      <span class="pc-card-arrow">Get my site &rarr;</span>
-    </div>
-    <div class="pc-card pc-card--affiliate" onclick="selectPath('affiliate')">
-      <div class="pc-card-label">Affiliates</div>
-      <div class="pc-card-title">I know creators<br>who need this.</div>
-      <div class="pc-card-desc">Refer them. Earn $50 per sale. No cap.</div>
-      <span class="pc-card-arrow">Start earning &rarr;</span>
-    </div>
-    <div class="pc-card pc-card--learn" onclick="selectPath('learn')">
-      <div class="pc-card-label">New to UGC</div>
-      <div class="pc-card-title">I want to start<br>making UGC.</div>
-      <div class="pc-card-desc">Trybe is where brands pay creators for videos. Sign up with my link. It costs nothing. Then I'll reach out myself and help you get your first videos approved. Also free.</div>
-      <span class="pc-card-arrow">Learn it with Tyler, free &rarr;</span>
-    </div>
+<!-- PATH STRIP (top of page, replaces the old full-screen chooser) -->
+<div id="path-strip" role="navigation" aria-label="Choose your path">
+  <div class="ps-head"><span class="ps-q">Who are you here for?</span></div>
+  <div class="ps-cards">
+    <a class="ps-card ps-brand" href="#contact"><span class="ps-label">Brands</span><span class="ps-title">I need a creator for my campaign.</span><span class="ps-desc">UGC, TikTok Shop, ads. Done fast. Done right.</span><span class="ps-go">Hire Tyler &rarr;</span></a>
+    <a class="ps-card ps-creator" href="build.html"><span class="ps-label">Creators</span><span class="ps-title">I want brands to pay me directly.</span><span class="ps-desc">One media kit link. Brands reach out. You close.</span><span class="ps-go">Get my site &rarr;</span></a>
+    <a class="ps-card ps-affiliate" href="affiliate.html"><span class="ps-label">Affiliates</span><span class="ps-title">I know creators who need this.</span><span class="ps-desc">Refer them. Earn $50 per sale. No cap.</span><span class="ps-go">Start earning &rarr;</span></a>
+    <a class="ps-card ps-learn trybe-join" href="https://jointrybe.com/r/JP4L7VHS" target="_blank" rel="noopener"><span class="ps-label">New to UGC</span><span class="ps-title">I want to start making UGC.</span><span class="ps-desc">Trybe is where brands pay creators for videos. Join free with my link and I'll help you get your first videos approved.</span><span class="ps-go">Learn it with Tyler, free &rarr;</span></a>
   </div>
-  <button class="pc-skip" onclick="selectPath('skip')">Just browsing &darr;</button>
 </div>
+<style>
+  #path-strip{position:relative;z-index:5;background:#080808;border-bottom:1px solid rgba(255,255,255,.06);padding:84px 16px 16px;}
+  #site-banner-v2{display:none!important;}
+  .ps-head{display:flex;align-items:center;justify-content:flex-start;max-width:1180px;margin:0 auto 12px;}
+  .ps-mark{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.6px;}
+  .ps-mark em{color:var(--accent);font-style:normal;}
+  .ps-q{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#9a9a9a;}
+  .ps-cards{display:flex;gap:12px;max-width:1180px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+  .ps-card{flex:0 0 78%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:#0e0e0e;border:1px solid rgba(255,255,255,.08);border-top:2px solid var(--c);border-radius:16px;padding:16px 16px 14px;}
+  .ps-brand{--c:rgba(200,255,0,.6);--t:#c8ff00;} .ps-creator{--c:rgba(160,237,216,.6);--t:#a0edd8;} .ps-affiliate{--c:rgba(168,85,247,.6);--t:#c084fc;} .ps-learn{--c:rgba(111,168,255,.6);--t:#6fa8ff;}
+  .ps-label{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--t);}
+  .ps-title{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.2;}
+  .ps-desc{font-size:13px;color:#a8a8a8;line-height:1.5;}
+  .ps-go{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:var(--t);}
+  @media(min-width:901px){.ps-cards{overflow:visible;}.ps-card{flex:1 1 0;}}
+  @media(max-width:900px){#hero-section.hero{min-height:auto!important;padding-top:36px!important;}}
+</style>
 <script>window.TRYBE_LINK="https://jointrybe.com/r/JP4L7VHS";</script>
-<script>
-(function(){
-  var seen = sessionStorage.getItem('pc-seen');
-  if(seen){ document.getElementById('path-chooser').classList.add('hidden'); return; }
-  function selectPath(p){
-    sessionStorage.setItem('pc-seen','1');
-    var el = document.getElementById('path-chooser');
-    el.style.opacity='0';
-    setTimeout(function(){ el.classList.add('hidden'); },450);
-    if(p==='brand'){ var t=document.getElementById('hero-section'); if(t) t.scrollIntoView({behavior:'smooth'}); }
-    if(p==='creator'){ window.location.href='build.html'; }
-    if(p==='affiliate'){ window.location.href='affiliate.html'; }
-    if(p==='learn'){ window.open(window.TRYBE_LINK,'_blank','noopener'); }
-  }
-  window.selectPath = selectPath;
-})();
-</script>
+
 
 <!-- SOCIAL PROOF BAR -->
 
